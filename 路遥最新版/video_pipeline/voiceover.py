@@ -4,9 +4,11 @@
 - 数字人镜头：用各自音频段走 create_by_audio 音频驱动（口型准、语气连贯）
 - 产品镜头：直接铺对应音频段（无需再调 TTS）
 - 输出 timeline.json 给拼接/剪辑侧：每个镜头的精确起止时间
+- 防重复扣费：全文 + 声音没变就复用上次的整条音频（voiceover_full.json 记指纹）
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -30,6 +32,7 @@ class VoiceoverTrack:
     full_audio: Path
     duration: float
     segments: list[VoiceoverSegment] = field(default_factory=list)
+    fingerprint: str = ""  # 全文 + 声音的哈希；数字人镜头用它判断音频是否变了
 
     def to_json(self, path: Path) -> None:
         payload = {
@@ -94,7 +97,27 @@ def build_voiceover(
 
     full_text = "。".join(s.text.strip().rstrip("。!！?？") for s in shots) + "。"
     full_audio = work_dir / "voiceover_full.wav"
-    provider.generate_audio(full_text, full_audio, voice_id=voice_id, title=script.title)
+    meta_path = work_dir / "voiceover_full.json"
+    effective_voice = voice_id or getattr(provider, "default_voice_id", "")
+    fingerprint = hashlib.sha1(
+        json.dumps([full_text, effective_voice], ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
+
+    cached = False
+    if full_audio.exists() and full_audio.stat().st_size > 0 and meta_path.exists():
+        try:
+            cached = json.loads(meta_path.read_text(encoding="utf-8")).get("fingerprint") == fingerprint
+        except (OSError, ValueError):
+            cached = False
+    if cached:
+        # TTS 按次计费：文案和声音都没变就复用上次的整条音频
+        print(f"  [跳过] 整条配音内容未变，复用 {full_audio.name}", flush=True)
+    else:
+        meta_path.unlink(missing_ok=True)  # 先删旧指纹，生成失败时不会误用残缺音频
+        provider.generate_audio(full_text, full_audio, voice_id=voice_id, title=script.title)
+        meta_path.write_text(
+            json.dumps({"fingerprint": fingerprint}, ensure_ascii=False), encoding="utf-8"
+        )
 
     info = probe(full_audio)
     total = info.duration or 0
@@ -106,7 +129,7 @@ def build_voiceover(
     points = _split_points(pauses, weights, total)
 
     bounds = [0.0] + points + [total]
-    track = VoiceoverTrack(full_audio=full_audio, duration=total)
+    track = VoiceoverTrack(full_audio=full_audio, duration=total, fingerprint=fingerprint)
     for i, shot in enumerate(shots):
         start, end = bounds[i], bounds[i + 1]
         seg_file = work_dir / f"{shot.id}_vo.wav"

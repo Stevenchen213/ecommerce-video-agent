@@ -23,10 +23,19 @@ __pycache__/
 .venv/
 venv/
 
-# 运行时产物
-video_pipeline/library/
-video_pipeline/output/
+# 运行时产物（任意子目录下的 video_pipeline/ 都适用，如 路遥最新版/video_pipeline/）
+**/video_pipeline/library/
+**/video_pipeline/output/
+**/video_pipeline/jobs/
+**/video_pipeline/tmp/
 *.log
+
+# 素材库：素材、产品图、真实 asset_index.json 都不进 git，只保留示例和说明
+**/video_pipeline/assets/*
+!**/video_pipeline/assets/asset_index.example.json
+!**/video_pipeline/assets/brand/
+**/video_pipeline/assets/brand/*
+!**/video_pipeline/assets/brand/README.md
 
 # 本地调试临时文件（API 响应缓存等）
 _*.json

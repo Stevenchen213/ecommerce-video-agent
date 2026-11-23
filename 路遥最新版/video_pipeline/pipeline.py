@@ -123,6 +123,17 @@ class Pipeline:
         )
         return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
 
+    def _audio_driven_fingerprint(
+        self, shot: Shot, track_fp: str, start: float, end: float
+    ) -> str:
+        """完整音轨模式的数字人指纹：镜头内容 + 实际用的数字人 + 整条音频指纹 + 本段起止。"""
+        person = shot.person_id or getattr(self.feiying, "default_person_id", "")
+        key = json.dumps(
+            [self._fingerprint(shot), person, track_fp, round(start, 3), round(end, 3)],
+            ensure_ascii=False,
+        )
+        return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
+
     def _cached(self, shot: Shot) -> Path | None:
         out = self._library_path(shot)
         rec = self.jobs.get(shot.id)
@@ -231,11 +242,20 @@ class Pipeline:
                 if seg is None:
                     raise ValueError(f"镜头 {shot.id} 没有文案，无法走完整音轨模式")
                 out = self._library_path(shot)
+                # 数字人按次计费：镜头内容 + 整条音频 + 本段起止都没变，就复用上次结果
+                fp = self._audio_driven_fingerprint(shot, track.fingerprint, seg.start, seg.end)
+                rec = self.jobs.get(shot.id)
+                if (rec and rec.status == "done" and rec.fingerprint == fp
+                        and out.exists() and out.stat().st_size > 0):
+                    print(f"  [跳过] {shot.id} 内容未变，复用 {out.name}", flush=True)
+                    paths[shot.id] = out
+                    continue
                 self.jobs.upsert(JobRecord(shot_id=shot.id, platform=shot.platform.value, status="running"))
                 try:
                     result = self.feiying.generate_by_audio(shot, seg.file, out)
                     self.jobs.upsert(JobRecord(shot_id=shot.id, platform=shot.platform.value,
-                                               status="done", local_path=str(out), task_id=result.task_id))
+                                               status="done", local_path=str(out), task_id=result.task_id,
+                                               fingerprint=fp))
                     paths[shot.id] = out
                 except Exception as e:
                     self.jobs.upsert(JobRecord(shot_id=shot.id, platform=shot.platform.value,
