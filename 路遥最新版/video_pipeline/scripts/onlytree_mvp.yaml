@@ -1,0 +1,135 @@
+# Onlytree 羽衣甘蓝粉 MVP 样片（手写稿，不经豆包规划）
+# 结构参考示例片：钩子 → 福利先给 → 产品/卖点逐句配画面 → 场景代入 → 福利重复 → 下单引导
+# 画面：asset_refs 写「素材@起点-」，不写终点 = 从起点开始截到这句配音的长度
+# 价格/赠品是占位，【待确认】的地方定了再改；合规：不写减肥、瘦、刮油、治疗类说法
+title: Onlytree羽衣甘蓝粉_MVP样片
+description: 手写稿，素材全部来自 assets/疆小娃/无水印
+brand:
+  enable: false
+extra:
+  voiceover: full_track
+
+shots:
+  # ① 钩子：生活痛点 + 强视觉
+  - id: s01_hook
+    role: hook
+    platform: doubao
+    text: "天天外卖火锅烧烤，一天下来蔬菜吃了几口？"
+    duration_sec: 3.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151851_021.mp4@27.63-"]
+  - id: s02_hook_pour
+    role: hook
+    platform: doubao
+    text: "早上来一杯这个，绿得发亮。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151705_470.mp4@28.87-"]
+
+  # ② 福利先给（数字人）
+  - id: s03_offer
+    role: host
+    platform: feiying
+    text: "今天下单的朋友，到手三盒，还送一个摇摇杯。"   # 【待确认】具体价格/赠品
+
+  # ③ 产品 + 卖点，每句换画面
+  - id: s04_product
+    role: product_closeup
+    platform: doubao
+    text: "这是Onlytree冻干羽衣甘蓝粉。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151705_470.mp4@17.1-"]
+  - id: s05_label
+    role: product_closeup
+    platform: doubao
+    text: "翻过来看配料表，只有羽衣甘蓝。"
+    duration_sec: 3
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151720_621.mp4@11.7-"]
+  - id: s06_powder
+    role: product_closeup
+    platform: doubao
+    text: "整片叶子冻干磨粉，颜色翠绿。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151635_367.mp4@24.0-"]
+  - id: s07_sticks
+    role: product_closeup
+    platform: doubao
+    text: "一条就是一杯，独立包装。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151635_367.mp4@13.67-"]
+  - id: s08_mix
+    role: product_break
+    platform: doubao
+    text: "倒进水里或者牛奶里，摇一摇就能喝。"
+    duration_sec: 3
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151635_367.mp4@0.0-"]
+
+  # ④ 数字人：场景代入
+  - id: s09_host_morning
+    role: host
+    platform: feiying
+    text: "早上来不及做饭的，冲一杯半分钟就搞定。"
+
+  # ⑤ 奇亚籽搭配 + 口感
+  - id: s10_chia
+    role: product_break
+    platform: doubao
+    text: "再搭配一条奇亚籽，泡水以后变成果冻状。"
+    duration_sec: 3
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151644_974.mp4@18.27-"]
+  - id: s11_milk
+    role: product_break
+    platform: doubao
+    text: "加点牛奶，再倒一条甘蓝粉。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151644_974.mp4@22.83-"]
+  - id: s12_spoon
+    role: product_closeup
+    platform: doubao
+    text: "喝起来就像抹茶西米露。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151705_470.mp4@29.97-"]
+  - id: s13_spoon2
+    role: product_closeup
+    platform: doubao
+    text: "颗粒饱满，口感清清爽爽。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151814_902.mp4@5.57-"]
+
+  # ⑥ 数字人：人群代入
+  - id: s14_host_who
+    role: host
+    platform: feiying
+    text: "平时不爱吃蔬菜、经常点外卖的，每天来一杯。"
+  - id: s15_pour
+    role: product_break
+    platform: doubao
+    text: "冲出来细腻顺滑，不结块。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151635_367.mp4@29.37-"]
+  - id: s16_carry
+    role: product_closeup
+    platform: doubao
+    text: "上班出差随手带一条，特别方便。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151635_367.mp4@11.23-"]
+
+  # ⑦ 福利重复 + 下单
+  - id: s17_offer2
+    role: host
+    platform: feiying
+    text: "今天拍三盒羽衣甘蓝粉，再送一盒奇亚籽，还有摇摇杯。"   # 【待确认】
+  - id: s18_pile
+    role: cta
+    platform: doubao
+    text: "到手这么多，价格真的很划算。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151644_974.mp4@5.53-"]
+  - id: s19_cup
+    role: cta
+    platform: doubao
+    text: "送的杯子也好看。"
+    duration_sec: 2
+    asset_refs: ["疆小娃/无水印/微信视频2025-10-20_151705_470.mp4@12.43-"]
+  - id: s20_cta
+    role: cta
+    platform: feiying
+    text: "还没下单的朋友，点下方小黄车，赶紧囤起来。"

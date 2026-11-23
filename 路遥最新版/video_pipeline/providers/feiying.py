@@ -126,22 +126,34 @@ class FeiyingProvider(VideoProvider):
             raise FeiyingAPIError(None, f"响应缺少 task_id: {data}", f"shot={shot.id}")
         return task_id
 
+    def _retry(self, fn, what: str, attempts: int = 4):
+        """只用于不计费、可重复的请求（申请上传地址、上传、查进度）：网络偶发超时就重试。
+        创建任务会扣费，不走这里，避免重复下单。"""
+        for i in range(1, attempts + 1):
+            try:
+                return fn()
+            except requests.RequestException as e:
+                if i == attempts:
+                    raise
+                print(f"  [网络重试 {i}/{attempts - 1}] {what}: {type(e).__name__}", flush=True)
+                time.sleep(3 * i)
+
     def _upload_file(self, local_path: Path) -> str:
         """本地文件传到飞影，返回 file_id（音频驱动接口的输入）。"""
         ext = local_path.suffix.lstrip(".")
-        resp = self._http.post(
+        resp = self._retry(lambda: self._http.post(
             f"{self.api_base}/api/v2/hifly/tool/create_upload_url",
             headers=self._headers,
             json={"file_extension": ext},
             timeout=30,
-        )
+        ), "create_upload_url")
         data = self._check(resp, "create_upload_url")
-        put = requests.put(
+        put = self._retry(lambda: requests.put(
             data["upload_url"],
             data=local_path.read_bytes(),
             headers={"Content-Type": data["content_type"]},
             timeout=300,
-        )
+        ), "upload")
         put.raise_for_status()
         return data["file_id"]
 
@@ -196,12 +208,12 @@ class FeiyingProvider(VideoProvider):
     def _poll_task(self, task_id: str, timeout_sec: float) -> dict[str, Any]:
         deadline = time.monotonic() + timeout_sec
         while True:
-            resp = self._http.get(
+            resp = self._retry(lambda: self._http.get(
                 f"{self.api_base}/api/v2/hifly/video/task",
                 headers=self._headers,
                 params={"task_id": task_id},
                 timeout=30,
-            )
+            ), f"poll {task_id}")
             data = self._check(resp, f"poll task={task_id}")
             status = data.get("status")
             if status == 3:
@@ -216,18 +228,27 @@ class FeiyingProvider(VideoProvider):
                 raise TimeoutError(f"飞影任务 {task_id} 超过 {timeout_sec:.0f}s 未完成")
             time.sleep(self.poll_interval_sec)
 
-    def _download(self, url: str, output_path: Path) -> None:
+    def _download(self, url: str, output_path: Path, attempts: int = 4) -> None:
+        """下载成片。视频已经生成并计费，CDN 偶发连接超时不能让整条任务失败，所以重试几次。"""
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        with self._http.get(
-            url, stream=True, timeout=(15, self.download_timeout_sec)
-        ) as resp:
-            resp.raise_for_status()
-            tmp = output_path.with_suffix(output_path.suffix + ".part")
-            with open(tmp, "wb") as f:
-                for chunk in resp.iter_content(chunk_size=1 << 16):
-                    if chunk:
-                        f.write(chunk)
-            tmp.replace(output_path)
+        tmp = output_path.with_suffix(output_path.suffix + ".part")
+        for i in range(1, attempts + 1):
+            try:
+                with self._http.get(
+                    url, stream=True, timeout=(30, self.download_timeout_sec)
+                ) as resp:
+                    resp.raise_for_status()
+                    with open(tmp, "wb") as f:
+                        for chunk in resp.iter_content(chunk_size=1 << 16):
+                            if chunk:
+                                f.write(chunk)
+                tmp.replace(output_path)
+                return
+            except requests.RequestException as e:
+                if i == attempts:
+                    raise RuntimeError(f"下载失败（已重试 {attempts} 次），视频地址：{url}") from e
+                print(f"  [下载重试 {i}/{attempts - 1}] {type(e).__name__}", flush=True)
+                time.sleep(3 * i)
 
     # ---------- 接口 ----------
 
