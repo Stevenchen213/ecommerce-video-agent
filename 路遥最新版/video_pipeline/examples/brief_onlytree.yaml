@@ -1,0 +1,29 @@
+# 产品简报：Onlytree 羽衣甘蓝粉（给豆包自动规划用，不是分镜脚本）
+# 卖点整理自 assets/疆小娃/无水印 里 15 条成片的口播；价格/赠品是占位，【待确认】
+# 跑法（在 路遥最新版/ 目录下）：
+#   python -m video_pipeline plan video_pipeline/examples/brief_onlytree.yaml      # 只出脚本，先人工看
+#   python -m video_pipeline auto video_pipeline/examples/brief_onlytree.yaml --jianying   # 一条龙出片
+# 手写对照稿：video_pipeline/scripts/onlytree_mvp.yaml
+product_name: Onlytree羽衣甘蓝粉     # 要和 asset_index.json 里 tags 的第一个值一致
+brand: Onlytree
+selling_points:
+  - 配料表只有羽衣甘蓝，整片叶子冻干磨粉，颜色翠绿
+  - 粉质细腻，倒进水或牛奶里摇一摇就能喝，不结块
+  - 独立条装，一条一杯，上班出差随手带
+  - 搭配奇亚籽：泡水变果冻状，口感像抹茶西米露
+  - 不爱吃蔬菜、经常点外卖的人，早餐来一杯很方便
+target_audience: 20-40 岁上班族女性，经常点外卖、不爱吃蔬菜、早上没时间做早餐
+price_info: 到手三盒羽衣甘蓝粉，再送一盒奇亚籽和摇摇杯（【待确认】具体价格）
+style: 真实口语化，像朋友推荐，不夸张叫卖
+target_duration_sec: 60
+
+use_avatar: true
+person_id: null           # 不填用 .env 里的 DEFAULT_PERSON_ID
+voice_id: null            # 不填用 DEFAULT_VOICE_ID
+voiceover: full_track
+
+product_images: []        # 素材库够用，暂不走 Seedance 图生视频
+
+# 原片口播里大量减肥暗示，这里全部禁掉
+banned_words: [减肥, 瘦, 掉秤, 刮油, 排毒, 清肠, 肠道大扫除, 燃脂, 降脂, 控糖, 代餐, 治疗, 秤坏了]
+notes: 福利（到手三盒送杯）在开头和结尾各说一次；开头用"外卖火锅大餐"或"奶昔倒入"的画面做钩子
