@@ -1,0 +1,157 @@
+# 疆小娃 小米山药八珍糕 · 数字人完整版 v3（流畅度修正版）
+# 相对 v2 的改动：
+#   1) 换掉贴尾素材（q09_around 原起点 50.0/51.39 只剩 1.39s）→ 改用 42.5 起的摆盘全景
+#   2) 每个镜头起幅提前 0.2~0.3s，切在动作中段而不是动作起点
+#   3) 每条旁白留 0.15s 进气 + 0.2s 收尾，镜头时长 = 旁白 + 0.35s，杜绝「念稿感」
+#   4) 最短镜头抬到 1.5s 以上，取消所有 1.4s 级快切
+title: 疆小娃八珍糕_数字人完整版v3
+brand:
+  enable: false
+  mix_bgm: true
+  bgm_file: 'C:/Users/Steven-Chen/Github/ecommerce-video-agent/路遥最新版/video_pipeline/assets/疆小娃/bgm_轻食木吉他.wav'
+  bgm_volume: 0.5
+extra: {}
+shots:
+  - id: a1_hook
+    role: host
+    platform: feiying
+    notes: '正面中景口播，用「人」抓注意力；末句「你看这个断面」直接引出下一镜'
+    text: '先别急着下单。八珍糕好不好，我掰开给你看清楚，你看这个断面。'
+    duration_sec: 5.13
+    transition_in: cut
+
+  - id: v3p01
+    role: product_show
+    platform: doubao
+    notes: '手持饼块贴近镜头，起幅提前到 14.4，让手进画的过程露出来，不做「突然出现」'
+    text: '就这一块。'
+    duration_sec: 2.0
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@14.4-']
+
+  - id: v3p02
+    role: product_detail
+    platform: doubao
+    notes: '两指撕开露红枣粒；起点 3.3 卡在发力前 0.1s，切点落在撕开的瞬间'
+    text: '你看这一掰。'
+    duration_sec: 1.9
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@3.3-']
+
+  - id: v3p03
+    role: product_detail
+    platform: doubao
+    notes: '双手各持半块掰开，和上一镜同为「掰」，但动作更大、碎屑更明显，做递进'
+    text: '两边都能掰开。'
+    duration_sec: 2.1
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@29.3-']
+
+  - id: v3p04
+    role: product_detail
+    platform: doubao
+    notes: '刀切断面，落刀瞬间为切点；从手掰到刀切，动作逻辑连贯'
+    text: '切面也整齐。'
+    duration_sec: 1.8
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@19.3-']
+
+  - id: a2_ingred
+    role: host
+    platform: feiying
+    notes: '回到人脸做信息段，语速放平；作用是把「看着不错」转成「配料干净」'
+    text: '配料就五样：小米、山药、红枣、核桃、莲子，没有别的，干干净净。'
+    duration_sec: 6.40
+    transition_in: cut
+
+  - id: v3p05
+    role: product_ingred
+    platform: doubao
+    notes: '手举去皮山药段，静态物件，允许尾部定格 0.3s 当「停留认物」'
+    text: '山药切段。'
+    duration_sec: 1.7
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@4.7-']
+
+  - id: v3p06
+    role: product_ingred
+    platform: doubao
+    notes: '核桃仁满碗，景别比上一镜紧；碗是静止的，尾部定格 0.4s 不会露馅'
+    text: '核桃仁满碗。'
+    duration_sec: 1.9
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@31.3-']
+
+  - id: v3p07
+    role: product_ingred
+    platform: doubao
+    notes: '饼干摆盘 + 配料碗全景，本段总结镜头；换成 42.5 起的镜头，素材够 3.4s，不用定格'
+    text: '五样，都在这一块里。'
+    duration_sec: 2.1
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@42.5-']
+
+  - id: a3_offer
+    role: host
+    platform: feiying
+    notes: '正面口播报福利；承诺由真人说出，比字幕更有说服力'
+    text: '工厂现做现发，一盒十条。这一波拍六发十，到手十盒，量给得足。'
+    duration_sec: 6.67
+    transition_in: cut
+
+  - id: v3p08
+    role: product_detail
+    platform: doubao
+    notes: '手指按压饼块回弹，触感镜头；本镜素材余量 4s，收尾不做定格'
+    text: '按下去是回弹的。'
+    duration_sec: 2.0
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@45.8-']
+
+  - id: v3p09
+    role: product_closeup
+    platform: doubao
+    notes: '女主端托盘咬一口、表情惊喜；从俯拍手部切到人脸，全片唯一情绪镜'
+    text: '软糯带一点甜，不噎人。'
+    duration_sec: 2.5
+    asset_refs: ['疆小娃/秋梨膏/微信视频2026-08-16_234552_284.mp4@12.0-']
+
+  - id: v3p10
+    role: product_show
+    platform: doubao
+    notes: '手中堆满饼块，量感镜头；起幅 0.0 就有人手入画，不需要提前'
+    text: '量给得足。'
+    duration_sec: 2.3
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@0.0-']
+
+  - id: v3p11
+    role: product_show
+    platform: doubao
+    notes: '蓝衣主播双手端整盘，人货同框；起幅提前 0.2s 露出手臂抬起'
+    text: '一整盘都是。'
+    duration_sec: 2.0
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@16.7-']
+
+  - id: v3p12
+    role: product_show
+    platform: doubao
+    notes: '撕开绿色独立包装，动作镜头；起点提前 0.2s，让撕口过程完整'
+    text: '独立小包装。'
+    duration_sec: 2.3
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@50.5-']
+
+  - id: v3p13
+    role: scene
+    platform: doubao
+    notes: '街头摊位、多人围看，全片唯一外景；放在 CTA 前做社会证明'
+    text: '摊上都排着人。'
+    duration_sec: 2.0
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@54.6-']
+
+  - id: a4_cta
+    role: cta
+    platform: feiying
+    notes: '正面收口，说完在原位停 0.3s 再切走，给观众反应时间'
+    text: '想尝的先点左下角小黄车，拍六发十，先囤一单。'
+    duration_sec: 4.57
+    transition_in: cut
+
+  - id: v3p14
+    role: product_show
+    platform: doubao
+    notes: '主播手持饼对镜微笑，全片最后一格必须是「人+货」；无旁白，让音乐和画面收尾'
+    text: ''
+    duration_sec: 1.4
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@23.5-']

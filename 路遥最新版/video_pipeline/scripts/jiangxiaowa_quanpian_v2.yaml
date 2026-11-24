@@ -1,0 +1,188 @@
+# 疆小娃 小米山药八珍糕 · 数字人出镜完整版 v2（目标 48-50s / 15 产品镜 + 4 数字人段）
+# 参考语法（153s 达人背书版）：抛冲突钩子 → 产品亮相 → 证据段（掰/配料/按压/试吃）→ 达人背书+促销 → CTA 定格产品
+# 剪辑纪律：① 每镜只讲一件事，字幕一句；② 数字人 4-5s 一段，说完立刻切到证据画面；
+#          ③ 同语义镜头成组（掰→掰→刀切），切点落在动作上，观感是「接着做」而不是「换镜头」；
+#          ④ 景别必须跳：人中景 → 特写 → 更特写 → 俯拍全景，避免连续同景别；
+#          ⑤ 全程硬切，只在回到数字人时用 0.4s fade，作为段落小标题。
+title: 疆小娃八珍糕_数字人完整版v2
+brand:
+  enable: false
+extra: {}
+shots:
+  # ===== 钩子：数字人开口，一句话立住「我要证明给你看」 =====
+  - id: a1_hook
+    role: host
+    platform: feiying
+    notes: '正面中景口播，不看产品，只对镜头说话——用「人」抓 3 秒注意力'
+    text: '先别急着下单。八珍糕好不好，我掰开给你看清楚，你看这个断面。'
+    duration_sec: 5.0
+    transition_in: fade
+    fade_duration_sec: 0.3
+
+  # ===== 证据组 1：亮相 → 掰开 → 刀切（三连击，语义都是「打开给你看」） =====
+  - id: q02_box
+    role: product_show
+    platform: doubao
+    notes: '手托透明盒装，先让观众知道买的是什么样子；中近景留白构图'
+    text: '就这一盒。'
+    duration_sec: 1.43
+    asset_refs: ['疆小娃/秋梨膏/微信视频2026-08-16_234552_284.mp4@0.0-']
+    transition_in: cut
+
+  - id: q03_tear
+    role: product_detail
+    platform: doubao
+    notes: '两指撕开露红枣粒；接数字人「掰开」的手势，动作方向一致，是最自然的一刀'
+    text: '你看这一掰。'
+    duration_sec: 1.71
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@3.4-']
+    transition_in: cut
+
+  - id: q04_break
+    role: product_detail
+    platform: doubao
+    notes: '双手掰开、碎屑散落，比上一镜更用力做情绪递进；碎屑是「真材实料」的视觉证据'
+    text: '碎屑都是实的。'
+    duration_sec: 1.87
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@19.4-']
+    transition_in: cut
+
+  - id: q05_cut
+    role: product_detail
+    platform: doubao
+    notes: '刀切断面，切点对齐落刀瞬间；从手掰到刀切是同一动作换工具，观众不会觉得跳'
+    text: '切面也整齐。'
+    duration_sec: 1.51
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@19.47-']
+    transition_in: cut
+
+  # ===== 数字人第二段：解释配料（承接「断面里有什么」） =====
+  - id: a2_ingred
+    role: host
+    platform: feiying
+    notes: '回到人脸，语速放平做信息段；作用是把「看着不错」转成「配料干净」'
+    text: '配料就五样：小米、山药、红枣、核桃、莲子，没有别的，干干净净。'
+    duration_sec: 6.0
+    transition_in: fade
+    fade_duration_sec: 0.4
+
+  # ===== 证据组 2：配料四连（手举实物 → 手倒 → 满碗 → 环绕全景） =====
+  - id: q06_yam
+    role: product_ingred
+    platform: doubao
+    notes: '手举去皮山药段，把「山药」这个词直接落到实物上，最直观'
+    text: '山药切段。'
+    duration_sec: 1.63
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@4.8-']
+    transition_in: cut
+
+  - id: q07_lotus
+    role: product_ingred
+    platform: doubao
+    notes: '手掌托白莲子倒入碗，有「倒」的动作，是这一组里唯一带运动的一镜，用来提速'
+    text: '莲子去芯。'
+    duration_sec: 2.55
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@36.4-']
+    transition_in: cut
+
+  - id: q08_walnut
+    role: product_ingred
+    platform: doubao
+    notes: '核桃仁满碗，景别比上一镜更紧做递进；在碗口多停 0.3s 给观众认物时间'
+    text: '核桃仁满碗。'
+    duration_sec: 1.67
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@31.43-']
+    transition_in: cut
+
+  - id: q09_around
+    role: product_ingred
+    platform: doubao
+    notes: '多碗配料环绕饼盘俯拍，把前面几样一次收进画面，是本段总结镜头；时长最短，靠字幕兜'
+    text: '五样，都在这一块里。'
+    duration_sec: 2.27
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@50.0-']
+    transition_in: cut
+
+  # ===== 数字人第三段：背书 + 促销（信息密度最低、信任最高的一段） =====
+  - id: a3_offer
+    role: host
+    platform: feiying
+    notes: '正面口播报福利，语速略提；这段的承诺由「人」说出，比字幕更有说服力'
+    text: '工厂现做现发，一盒十条。这一波拍六发十，到手十盒，量给得足。'
+    duration_sec: 6.0
+    transition_in: fade
+    fade_duration_sec: 0.4
+
+  # ===== 证据组 3：口感 → 量感 → 人货同框 =====
+  - id: q10_press
+    role: product_detail
+    platform: doubao
+    notes: '手指按压饼块，落实「软糯回弹」；用触感把「值不值」落到嘴上'
+    text: '按下去是回弹的。'
+    duration_sec: 1.95
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@45.9-']
+    transition_in: cut
+
+  - id: q11_taste
+    role: product_closeup
+    platform: doubao
+    notes: '女主端托盘咬一口、表情惊喜；从俯拍手部切到人脸，是本节唯一的情绪镜'
+    text: '软糯带一点甜，不噎人。'
+    duration_sec: 2.51
+    asset_refs: ['疆小娃/秋梨膏/微信视频2026-08-16_234552_284.mp4@12.1-']
+    transition_in: cut
+
+  - id: q12_pile
+    role: product_show
+    platform: doubao
+    notes: '手中堆满饼块，量感镜头，兑现上一段「到手十盒」；先给量再给盒'
+    text: '量给得足。'
+    duration_sec: 2.27
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@0.0-']
+    transition_in: cut
+
+  - id: q13_tray
+    role: product_show
+    platform: doubao
+    notes: '蓝衣主播双手端整盘，人物中景，人货同框，是「真人在卖」的背书画面'
+    text: '一整盘都是。'
+    duration_sec: 1.95
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@16.9-']
+    transition_in: cut
+
+  - id: q14_unbox
+    role: product_show
+    platform: doubao
+    notes: '撕开绿色独立包装，动作镜头；从整盘过渡到拆一袋，为场景化收尾铺路'
+    text: '独立小包装。'
+    duration_sec: 2.75
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@50.67-']
+    transition_in: cut
+
+  - id: q15_scene
+    role: scene
+    platform: doubao
+    notes: '街头摊位、多人围看，全片唯一外景；把「很多人买」塞进 CTA 之前'
+    text: '摊上都排着人。'
+    duration_sec: 1.71
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@54.7-']
+    transition_in: cut
+
+  # ===== CTA：数字人收口 + 产品定格 =====
+  - id: a4_cta
+    role: cta
+    platform: feiying
+    notes: '正面收口，说完在原位停 0.3s 再切走，给观众反应时间'
+    text: '想尝的先点左下角小黄车，拍六发十，先囤一单。'
+    duration_sec: 5.0
+    transition_in: fade
+    fade_duration_sec: 0.3
+
+  - id: q16_end
+    role: product_show
+    platform: doubao
+    notes: '主播手持饼对镜微笑，全片最后一个画面必须是「人+货」，不要结束在空镜或包装上'
+    text: ''
+    duration_sec: 2.0
+    asset_refs: ['疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@23.53-']
+    transition_in: cut

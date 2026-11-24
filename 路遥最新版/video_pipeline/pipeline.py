@@ -96,6 +96,9 @@ class Pipeline:
             return  # 完整音轨模式：旁白直接从整条音轨里切，不再单独 TTS
         if not self._needs_narration(shot):
             return
+        side = self._narration_path(shot)
+        if side.exists() and side.stat().st_size > 1024:
+            return  # 已经有旁白音轨就复用，不重复计费
         gen_audio = getattr(self.feiying, "generate_audio", None)
         if gen_audio is None:
             return  # mock 模式没有真 TTS，跳过

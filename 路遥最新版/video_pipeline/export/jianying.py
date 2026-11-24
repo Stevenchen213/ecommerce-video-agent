@@ -89,16 +89,28 @@ class _Draft:
                 print(f"  [剪映] 当前版本 {cls_name} 不支持 volume，跳过静音设置（可在剪映里手动静音）")
         return cls(**kw)
 
-    def text(self, content: str, timerange):
+    def text(self, content: str, timerange, *, size: float = 6.5, y: float = -0.28,
+             border_width: float = 30.0):
+        """参考片式字幕：白字黑描边、居中、压在中下部。"""
         lib = self.lib
         try:
             return lib.TextSegment(
                 text=content, timerange=timerange,
-                style=lib.TextStyle(size=8.0, align=1, auto_wrapping=True),
-                clip_settings=lib.ClipSettings(transform_y=-0.72),
+                font=lib.FontType.HarmonyOS_Sans_SC_Bold,
+                style=lib.TextStyle(size=size, align=1, auto_wrapping=True),
+                clip_settings=lib.ClipSettings(transform_y=y),
+                border=lib.TextBorder(width=border_width, color=(0.0, 0.0, 0.0)),
             )
         except (TypeError, AttributeError):
-            return lib.TextSegment(text=content, timerange=timerange)
+            try:
+                return lib.TextSegment(
+                    text=content, timerange=timerange,
+                    style=lib.TextStyle(size=size, align=1, auto_wrapping=True),
+                    clip_settings=lib.ClipSettings(transform_y=y),
+                )
+            except (TypeError, AttributeError):
+                return lib.TextSegment(text=content, timerange=timerange)
+
 
 
 def export_jianying_draft(
@@ -114,6 +126,7 @@ def export_jianying_draft(
     brand_dir: Path | None = None,
     subtitles: bool = True,
     allow_replace: bool = True,
+    disclaimer: str = "无不良引导",
 ) -> Path:
     import pyJianYingDraft as draft
 
@@ -137,6 +150,12 @@ def export_jianying_draft(
             raise FileNotFoundError(f"剪映导出：缺少镜头 {shot.id}（{clip}）")
         clip = Path(clip).resolve()
         clip_us = _us(_dur(clip)) - _EPS
+        try:
+            # 剪映/ pyJianYingDraft 取的是视频轨道时长，比容器时长略短，
+            # 用容器时长做切片会越界，按素材对象自己的时长再夹一次。
+            clip_us = min(clip_us, draft.VideoMaterial(str(clip)).duration - _EPS)
+        except Exception:  # noqa: BLE001
+            pass
 
         is_avatar = shot.platform == Platform.FEIYING
         narr = None if is_avatar else narration_for(shot)
@@ -172,6 +191,14 @@ def export_jianying_draft(
         print(f"  [剪映] {shot.id:<16} {cursor / SEC:6.2f}s → {(cursor + target_us) / SEC:6.2f}s"
               f"  {'数字人' if is_avatar else '产品'}  {clip.name}", flush=True)
         cursor += target_us
+
+    if subtitles and disclaimer:
+        d.track("text", "免责轨")
+        try:
+            disc = d.text(disclaimer, draft.Timerange(0, cursor), size=2.4, y=-0.88, border_width=0.0)
+        except TypeError:
+            disc = d.text(disclaimer, draft.Timerange(0, cursor))
+        d.add(disc, "免责轨")
 
     bgm = _find_bgm(brand_dir, script.brand.bgm_file) if script.brand.mix_bgm else None
     if bgm is not None:

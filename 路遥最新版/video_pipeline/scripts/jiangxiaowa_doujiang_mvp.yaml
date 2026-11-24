@@ -1,0 +1,82 @@
+# 疆小娃 五黑/五红豆浆粉 —— 索引联调样片（手写稿，不用豆包规划）
+# 目的：验证「新素材索引 → 拼片 → 剪映草稿」整条链路，画面全部来自本次人工标注的 asset_index_doujiang.json
+# 合规：不写减肥/瘦身/降糖/治疗类说法；价格赠品均为占位，定稿前需替换
+title: 疆小娃豆浆_索引联调样片
+description: 手写稿，素材全部来自 assets/疆小娃/五黑五红豆浆（JD_* 索引）
+brand:
+  enable: false
+# 本样片用逐句配音（mock 下 silent），正式出片改 full_track 走飞影整段配音
+extra: {}
+
+shots:
+  # ① 钩子：直接把产品怼到镜头前
+  - id: s01_hook
+    role: hook
+    platform: doubao
+    text: "早上想来点热乎的，又没时间熬？"
+    duration_sec: 3.0
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-11.mp4@0-"]
+
+  # ② 产品主体
+  - id: s02_product
+    role: product_closeup
+    platform: doubao
+    text: "疆小娃五黑豆浆粉，一条一冲，搅一搅就能喝。"
+    duration_sec: 3.0
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-10.mp4@0-"]
+
+  # ③ 细节：包装立起 / 条装
+  - id: s03_detail
+    role: product_closeup
+    platform: doubao
+    text: "独立小包装，三十克一条，出门抓一把就走。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-12.mp4@0-"]
+
+  # ④ 证明：配料表/营养成分
+  - id: s04_label
+    role: product_closeup
+    platform: doubao
+    text: "配料表就写在背面，黑芝麻、黑豆、黑米，看得见。"
+    duration_sec: 3.0
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-25.mp4@0-"]
+
+  # ⑤ 条装堆叠量感
+  - id: s05_stock
+    role: product_closeup
+    platform: doubao
+    text: "一盒整整十条，办公室抽屉放一盒刚好。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-27.mp4@0-"]
+
+  # ⑥ 冲泡器具
+  - id: s06_cup
+    role: product_closeup
+    platform: doubao
+    text: "倒进摇摇杯，加点温水，摇二十秒。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-13.mp4@0-"]
+
+  # ⑦ 另一口味
+  - id: s07_red
+    role: product_closeup
+    platform: doubao
+    text: "喜欢豆香重一点的，还有五红豆浆粉。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-31.mp4@0-"]
+
+  # ⑧ 陈列全景
+  - id: s08_scene
+    role: product_closeup
+    platform: doubao
+    text: "放在工位、放在家里，随手就能冲一杯。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-2.mp4@0-"]
+
+  # ⑨ 收尾
+  - id: s09_cta
+    role: cta
+    platform: doubao
+    text: "点下面小黄车，先拿一盒试试。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/五黑五红豆浆/8.25 五红+五黑豆浆（已）/8.25 五红+五黑豆浆（已）-9.mp4@0-"]

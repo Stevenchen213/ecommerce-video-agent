@@ -1,0 +1,67 @@
+# 疆小娃八珍糕_参考语法复刻样片
+# 由 pick_shots.py 按参考片语法自动抓镜生成
+title: 疆小娃八珍糕_参考语法复刻样片
+brand:
+  enable: false
+extra: {}
+shots:
+  - id: s01_hook
+    role: product
+    platform: doubao
+    text: "别急着下单，先看它掰开的样子。"
+    duration_sec: 2.7
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@45.9-"]
+  - id: s02_reveal
+    role: product
+    platform: doubao
+    text: "疆小娃小米山药八珍糕，独立小包装。"
+    duration_sec: 3.1
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@23.53-"]
+  - id: s03_detail
+    role: product
+    platform: doubao
+    text: "掰开能看见红枣和坚果粒，不是粉压出来的。"
+    duration_sec: 3.6
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@37.4-"]
+  - id: s04_proof_ingred
+    role: product
+    platform: doubao
+    text: "配料就五样：小米、山药、红枣、核桃、莲子。"
+    duration_sec: 3.8
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@50.0-"]
+  - id: s05_proof_taste
+    role: product
+    platform: doubao
+    text: "软糯带一点甜，不噎人。"
+    duration_sec: 2.0
+    asset_refs: ["疆小娃/秋梨膏/微信视频2026-08-16_234552_284.mp4@12.1-"]
+  - id: s06_trust
+    role: product
+    platform: doubao
+    text: "工厂现做现发，一盒整整十条。"
+    duration_sec: 2.5
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@16.9-"]
+  - id: s07_proof_ingred
+    role: product
+    platform: doubao
+    text: "配料表干干净净，没有多余添加。"
+    duration_sec: 2.7
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@36.4-"]
+  - id: s08_scene
+    role: product
+    platform: doubao
+    text: "放办公室抽屉，饿了撕一条。"
+    duration_sec: 2.4
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@50.67-"]
+  - id: s09_offer
+    role: product
+    platform: doubao
+    text: "这一波拍六发十，等于到手十盒。"
+    duration_sec: 2.7
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@0.0-"]
+  - id: s10_cta
+    role: product
+    platform: doubao
+    text: "点左下角小黄车，先囤一单。"
+    duration_sec: 2.4
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@44.83-"]

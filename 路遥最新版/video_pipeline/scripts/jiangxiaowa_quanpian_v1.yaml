@@ -1,0 +1,148 @@
+# 疆小娃 小米山药八珍糕 · 数字人 + 产品镜头 完整版（约 55-60s）
+# 结构参考：153s 达人背书版（开场抛冲突 → 产品亮相 → 证明段密集 → 达人背书 → 促销 → CTA）
+# 剪辑语法：数字人正面口播 6-9s，每段之后立刻接 3 个产品特写做「证据」
+#           产品段全部 CU/ECU + 手，切点落在动作上（撕、掰、倒、堆），不做花转场
+#           只有「数字人 → 产品」的两次大跳转用 fade，其余硬切
+title: 疆小娃八珍糕_数字人完整版
+brand:
+  enable: false
+extra: {}
+shots:
+  # ---------- 钩子：数字人开口 + 立刻上证据 ----------
+  - id: q01_hook_host
+    role: host
+    platform: feiying
+    notes: "数字人正面中景，手里举着八珍糕（如果素材没有，就用产品特写接）"
+    text: "先别急着下单。这个八珍糕，我掰开给你看。"
+    duration_sec: 7.0
+    transition_in: cut
+
+  - id: q02_break_a
+    role: product_detail
+    platform: doubao
+    notes: "两指撕开饼块露出红枣粒，紧接数字人「掰开」的手势，动作对位切"
+    text: "你看这一掰。"
+    duration_sec: 1.71
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@3.4-"]
+    transition_in: cut
+
+  - id: q03_break_b
+    role: product_detail
+    platform: doubao
+    notes: "刀切断面整齐，和上一镜同为「切开」语义，切点对齐落刀"
+    text: "断面是实的。"
+    duration_sec: 2.35
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@19.47-"]
+    transition_in: cut
+
+  # ---------- 证明段一：配料 ----------
+  - id: q04_ingred_host
+    role: host
+    platform: feiying
+    notes: "数字人正面，语气转到解释；此时画面从特写退回人脸，避免连续特写疲劳"
+    text: "配料就五样：小米、山药、红枣、核桃、莲子，干干净净。"
+    duration_sec: 9.0
+    transition_in: fade
+    fade_duration_sec: 0.4
+
+  - id: q05_ingred_a
+    role: product_ingred
+    platform: doubao
+    notes: "山药茯苓丁装碗，配料证明第一镜"
+    text: "山药切丁。"
+    duration_sec: 2.07
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@29.0-"]
+    transition_in: cut
+
+  - id: q06_ingred_b
+    role: product_ingred
+    platform: doubao
+    notes: "白莲子从手心倒入碗，手部动作接上一镜的碗，视线方向一致"
+    text: "莲子去芯。"
+    duration_sec: 2.55
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@36.4-"]
+    transition_in: cut
+
+  - id: q07_ingred_c
+    role: product_ingred
+    platform: doubao
+    notes: "多碗配料环绕饼盘俯拍，做本段收尾；镜头时长短，靠字幕兜住"
+    text: "摆一桌给你看。"
+    duration_sec: 1.31
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@50.0-"]
+    transition_in: cut
+
+  # ---------- 证明段二：口感 ----------
+  - id: q08_taste
+    role: product_closeup
+    platform: doubao
+    notes: "女主端托盘咬一口、表情惊喜；从俯拍配料切到人脸，景别反差制造节奏"
+    text: "软糯带一点甜，不噎人。"
+    duration_sec: 2.51
+    asset_refs: ["疆小娃/秋梨膏/微信视频2026-08-16_234552_284.mp4@12.1-"]
+    transition_in: cut
+
+  - id: q09_taste_press
+    role: product_detail
+    platform: doubao
+    notes: "手指按压饼块回弹，落实「软糯」这个说法，避免只有一句话没有画面"
+    text: "按下去是回弹的。"
+    duration_sec: 1.95
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100313_591.mp4@45.9-"]
+    transition_in: cut
+
+  # ---------- 背书 + 促销 ----------
+  - id: q10_offer_host
+    role: host
+    platform: feiying
+    notes: "数字人正面报福利，画面回到人脸，是全场信息密度最低但信任最高的一段"
+    text: "工厂现做现发，一盒十条。这一波拍六发十，到手十盒。"
+    duration_sec: 9.5
+    transition_in: fade
+    fade_duration_sec: 0.4
+
+  - id: q11_pile
+    role: product_closeup
+    platform: doubao
+    notes: "手中堆满饼块，量感镜头，接「到手十盒」这句话，视觉上先把量给足"
+    text: "量给得足。"
+    duration_sec: 2.27
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@0.0-"]
+    transition_in: cut
+
+  - id: q12_tray
+    role: product_show
+    platform: doubao
+    notes: "蓝衣主播双手端整盘，人物中景，承接数字人的「工厂/整盒」说法"
+    text: "一整盘都是。"
+    duration_sec: 1.95
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@16.9-"]
+    transition_in: cut
+
+  - id: q13_unbox
+    role: product_show
+    platform: doubao
+    notes: "双手撕开绿色包装袋，动作型镜头，从这里开始往使用场景过渡"
+    text: "独立小包装。"
+    duration_sec: 2.75
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100401_272.mp4@50.67-"]
+    transition_in: cut
+
+  - id: q14_smile
+    role: product_show
+    platform: doubao
+    notes: "主播手持饼对镜微笑，是「人 + 产品」同框，最接近参考片的收尾画面"
+    text: "办公室抽屉放两条。"
+    duration_sec: 2.03
+    asset_refs: ["疆小娃/小米山药八珍糕/微信视频2026-04-30_100429_306.mp4@23.53-"]
+    transition_in: cut
+
+  # ---------- CTA ----------
+  - id: q15_cta_host
+    role: cta
+    platform: feiying
+    notes: "数字人正面收口，手指向画面下方（若数字人不支持手势，靠字幕承托）"
+    text: "点左下角小黄车，先囤一单。"
+    duration_sec: 6.0
+    transition_in: fade
+    fade_duration_sec: 0.3
