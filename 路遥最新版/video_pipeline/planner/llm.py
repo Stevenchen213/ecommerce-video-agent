@@ -9,6 +9,7 @@
 
 素材选择用「编号」而不是文件名，避免模型编造不存在的文件；
 素材库里实在没有的画面，模型写 seedance_prompt，后面自动走 Seedance 图生视频。
+Seedance 按秒计费，默认只允许钩子镜头（role=hook）用，其余产品画面必须从素材库选。
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ import yaml
 from pydantic import BaseModel, Field
 
 from video_pipeline.planner.compliance import find_banned
-from video_pipeline.providers.doubao import IndexEntry, load_asset_index
+from video_pipeline.providers.doubao import IndexEntry, load_asset_index, seedance_allowed
 from video_pipeline.schema import Platform, Script, Shot
 
 DEFAULT_ARK_BASE = "https://ark.cn-beijing.volces.com/api/v3"
@@ -149,9 +150,12 @@ _SYSTEM = """你是抖音 / 小红书带货短视频编导，负责把产品信�
 【产品画面选素材（最重要）】
 - 优先从「素材库」里选，填素材编号 asset（整数）。只能用清单里存在的编号。
 - 尽量不要重复使用同一条素材，绝不能连续两个镜头用同一条。
-- 素材库里确实没有能证明这句话的画面时，asset 填 null，并写 seedance_prompt：
+- AI 生成（Seedance）按秒计费，**只有钩子镜头（role=hook）可以用**：
+  开头需要强视觉冲击、素材库又没有合适画面时，asset 填 null，并写 seedance_prompt：
   一句话描述画面主体、动作、镜头运动、光线，不要出现文字/字幕/人脸特写，
-  image 从「产品图」里选一张（没有就 null）。AI 生成镜头要花钱，尽量少用。
+  image 从「产品图」里选一张（没有就 null）。
+- 其余产品画面（卖点、信任、场景、下单）必须从素材库选，不能写 seedance_prompt；
+  素材库实在没有，就换一个素材库里有画面能证明的说法。
 
 【文案】
 - 口语化、短句，每个镜头 1 句话；时长 duration_sec ≈ 字数 / 4.5，取 2~8 秒。
@@ -240,12 +244,17 @@ class PlanReport:
 _ID_SAFE = re.compile(r"[^0-9A-Za-z_\-一-鿿]")
 
 
+def _norm_roles(roles: tuple[str, ...] | None) -> tuple[str, ...] | None:
+    return None if not roles or "*" in roles else tuple(roles)
+
+
 def validate_plan(
     data: Any,
     brief: ProductBrief,
     entries: list[IndexEntry],
     *,
     max_seedance: int,
+    seedance_roles: tuple[str, ...] | None = ("hook",),
 ) -> list[str]:
     """代码层硬校验。返回问题列表（空 = 通过），问题会原样发回给豆包修改。"""
     if not isinstance(data, dict) or not isinstance(data.get("shots"), list):
@@ -285,6 +294,10 @@ def validate_plan(
             else:
                 prev_asset = None
                 seedance += 1
+                role = str(s.get("role") or "")
+                if not seedance_allowed(role, _norm_roles(seedance_roles)):
+                    issues.append(f"{tag} role={role} 不能用 AI 生成（只有 {list(seedance_roles or [])} 可以），"
+                                  f"请从素材库选画面，或换成素材库能证明的说法")
                 if not str(s.get("seedance_prompt") or "").strip():
                     issues.append(f"{tag} 没选素材也没写 seedance_prompt")
         else:
@@ -380,6 +393,7 @@ def plan_with_llm(
     index_file: str = "asset_index.json",
     max_rounds: int = 3,
     max_seedance: int = 3,
+    seedance_roles: tuple[str, ...] | None = ("hook",),
     review: bool = True,
     log=print,
 ) -> tuple[Script, PlanReport]:
@@ -405,7 +419,8 @@ def plan_with_llm(
         messages.append({"role": "assistant", "content": reply})
         try:
             data = extract_json(reply)
-            issues = validate_plan(data, brief, entries, max_seedance=max_seedance)
+            issues = validate_plan(data, brief, entries, max_seedance=max_seedance,
+                                   seedance_roles=seedance_roles)
         except (DoubaoLLMError, ValueError) as e:
             data, issues = None, [f"JSON 解析失败：{e}"]
 

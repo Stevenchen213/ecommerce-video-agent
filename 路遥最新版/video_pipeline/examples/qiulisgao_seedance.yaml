@@ -22,7 +22,8 @@ shots:
     text: "独立包装，干净卫生"
     asset_tags: [秋梨糕, 独立包装]
 
-  - id: s4_gift                 # 素材库没有 → 第 4 层：Seedance 图生视频（约 24 元，之后缓存免费）
+  - id: s4_gift                 # 素材库没有 → 第 4 层：Seedance 图生视频（按秒计费，单条最多约 5 元，之后缓存免费）
+    # 默认只有钩子能走 Seedance（SEEDANCE_ROLES=hook）；这个场景镜头要演示兜底，需在 .env 设 SEEDANCE_ROLES=hook,product_scene
     role: product_scene
     platform: doubao
     text: "送长辈送朋友都很有面子"

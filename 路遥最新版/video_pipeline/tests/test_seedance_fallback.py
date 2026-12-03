@@ -60,7 +60,7 @@ def _seedance(fake, **kw):
 
 
 def _shot(**kw):
-    return Shot(id=kw.pop("id", "p1"), role="product_closeup", platform=Platform.DOUBAO, **kw)
+    return Shot(id=kw.pop("id", "p1"), role=kw.pop("role", "product_closeup"), platform=Platform.DOUBAO, **kw)
 
 
 def test_explicit_ref_hit(tmp_path):
@@ -106,7 +106,7 @@ def test_seedance_fallback_then_cache(tmp_path):
     (assets / "img" / "box.png").write_bytes(b"\x89PNG fake")
     fake = FakeArk(_clip(tmp_path / "ai.mp4", sec=5))
     prov = DoubaoProvider(assets, seedance=_seedance(fake))
-    shot = _shot(asset_tags=["新角度"], prompt="手掰开秋梨糕\n\n[产品段连贯上下文 seg0]\nxxx",
+    shot = _shot(role="hook", asset_tags=["新角度"], prompt="手掰开秋梨糕\n\n[产品段连贯上下文 seg0]\nxxx",
                  image_ref="img/box.png", extra={"target_duration_sec": 3.2})
 
     r1 = prov.generate(shot, tmp_path / "o1.mp4")
@@ -133,4 +133,15 @@ def test_params_in_text_and_budget(tmp_path):
 
 def test_no_seedance_configured_gives_clear_error(tmp_path):
     with pytest.raises(FileNotFoundError, match="ARK_API_KEY"):
-        DoubaoProvider(tmp_path).generate(_shot(asset_tags=["x"]), tmp_path / "o.mp4")
+        DoubaoProvider(tmp_path).generate(_shot(role="hook", asset_tags=["x"]), tmp_path / "o.mp4")
+
+
+def test_non_hook_shot_never_calls_seedance(tmp_path):
+    """默认只有钩子能走 Seedance：卖点镜头查不到素材直接报错，不发起计费请求。"""
+    fake = FakeArk(_clip(tmp_path / "ai.mp4"))
+    prov = DoubaoProvider(tmp_path / "assets", seedance=_seedance(fake))
+    with pytest.raises(FileNotFoundError, match="SEEDANCE_ROLES"):
+        prov.generate(_shot(role="selling_point", asset_tags=["新角度"]), tmp_path / "o.mp4")
+    assert fake.created == []
+    r = prov.generate(_shot(id="h1", role="hook_pour", asset_tags=["新角度"]), tmp_path / "h.mp4")
+    assert r.raw["source"] == "seedance" and len(fake.created) == 1

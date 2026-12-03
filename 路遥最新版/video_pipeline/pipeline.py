@@ -60,6 +60,7 @@ class Pipeline:
             self.doubao = DoubaoProvider(
                 assets_dir=self.settings.root / "assets",
                 seedance=self._build_seedance(),
+                seedance_roles=self.settings.seedance_roles,
             )
 
     def _build_seedance(self) -> SeedanceClient | None:

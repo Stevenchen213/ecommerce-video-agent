@@ -176,6 +176,7 @@ def plan(req: PlanRequest):
         script, report = plan_with_llm(
             brief, chat, assets_dir=st.root / "assets",
             max_rounds=st.doubao_llm_max_rounds, max_seedance=st.seedance_max_calls,
+            seedance_roles=st.seedance_roles,
             review=req.review,
         )
     except ValueError as e:

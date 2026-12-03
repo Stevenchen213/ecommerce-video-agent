@@ -71,7 +71,7 @@ GOOD = {"title": "秋梨糕", "shots": [
     {"id": "s2_break", "role": "selling_point", "platform": "doubao", "text": "一掰全是酥皮", "duration_sec": 3,
      "asset": 0, "proves": "酥到掉渣"},
     {"id": "s3_ingr", "role": "trust", "platform": "doubao", "text": "配料表干干净净", "duration_sec": 3, "asset": 1},
-    {"id": "s4_gift", "role": "scene", "platform": "doubao", "text": "送长辈也体面", "duration_sec": 2,
+    {"id": "s4_gift", "role": "hook", "platform": "doubao", "text": "送长辈也体面", "duration_sec": 2,
      "asset": None, "seedance_prompt": "礼盒放在木桌上，镜头缓慢推近", "image": "qlg/box.jpg"},
     {"id": "s5_cta", "role": "cta", "platform": "feiying", "text": "喜欢的点下方小黄车", "duration_sec": 3},
 ]}
@@ -193,3 +193,17 @@ def test_end_to_end_plan_then_assemble(tmp_path):
     pipe.feiying.generate = lambda shot, out: calls.append(shot.id)
     pipe.generate_all(script)
     assert calls == []
+
+
+def test_seedance_only_for_hook_by_default(tmp_path):
+    """Seedance 按秒计费：非钩子镜头写 seedance_prompt 要被拦下，改成 * 才放行。"""
+    from video_pipeline.planner.llm import validate_plan
+    assets = _assets(tmp_path)
+    from video_pipeline.providers.doubao import load_asset_index
+    entries = load_asset_index(assets / "asset_index.json")
+    plan = json.loads(json.dumps(GOOD))
+    plan["shots"][3]["role"] = "scene"
+    issues = validate_plan(plan, _brief(), entries, max_seedance=3)
+    assert any("不能用 AI 生成" in x for x in issues)
+    assert not any("不能用 AI 生成" in x
+                   for x in validate_plan(plan, _brief(), entries, max_seedance=3, seedance_roles=("*",)))

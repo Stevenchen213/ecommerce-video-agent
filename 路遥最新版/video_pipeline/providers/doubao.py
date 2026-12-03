@@ -5,6 +5,7 @@
   2) asset_tags 标签匹配     asset_tags: [秋梨糕, 掰开特写]       ← 查 assets/asset_index.json
   3) AI 生成缓存             assets/ai_generated/<shot>_<hash>.mp4 ← 同 prompt+图 之前生成过
   4) Seedance 现场生成       需要 ARK_API_KEY；生成完存进第 3 层缓存，下次免费
+                            按秒计费（单条最多约 5 元），默认只给钩子镜头用（SEEDANCE_ROLES=hook）
 
 asset_index.json 两种写法都支持：
   简单版（和豆包给的 MATERIAL_INDEX 一样）：
@@ -74,6 +75,13 @@ def load_asset_index(path: Path) -> list[IndexEntry]:
     return entries
 
 
+def seedance_allowed(role: str, roles: tuple[str, ...] | None) -> bool:
+    """role 是否允许走 Seedance：前缀匹配（hook 也放行 hook_pour）；roles 为 None 表示不限制。"""
+    if roles is None:
+        return True
+    return any(role == r or role.startswith(r + "_") for r in roles)
+
+
 class DoubaoProvider(VideoProvider):
     name = "doubao"
     FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -83,9 +91,12 @@ class DoubaoProvider(VideoProvider):
         assets_dir: Path | str = "",
         seedance: SeedanceClient | None = None,
         index_file: str = "asset_index.json",
+        seedance_roles: tuple[str, ...] | None = ("hook",),
     ):
         self.assets_dir = Path(assets_dir) if assets_dir else None
         self.seedance = seedance
+        # None 或含 "*" = 任何镜头都可以走 Seedance
+        self.seedance_roles = None if not seedance_roles or "*" in seedance_roles else tuple(seedance_roles)
         self.index_path = (self.assets_dir / index_file) if self.assets_dir else None
         self._index: list[IndexEntry] | None = None
 
@@ -197,6 +208,11 @@ class DoubaoProvider(VideoProvider):
             return GenerateResult(provider=self.name, shot_id=shot.id, local_path=output_path,
                                   raw={"source": "ai_cache", "file": str(cache)})
 
+        if not seedance_allowed(shot.role, self.seedance_roles):
+            raise FileNotFoundError(
+                f"shot={shot.id} 素材库没有匹配，且 role={shot.role!r} 不在 Seedance 允许范围 "
+                f"{list(self.seedance_roles or [])}（SEEDANCE_ROLES）。请补素材或换画面"
+            )
         if self.seedance is None:
             raise FileNotFoundError(
                 f"shot={shot.id} 素材库没有匹配（asset_tags={getattr(shot, 'asset_tags', [])}），"

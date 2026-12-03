@@ -29,6 +29,8 @@ class Settings:
     seedance_durations: tuple[int, ...] = (5, 10)
     seedance_params_in_text: bool = False
     seedance_max_calls: int = 3
+    # 允许走 Seedance 的镜头 role（前缀匹配，hook 也匹配 hook_pour）；* = 不限制
+    seedance_roles: tuple[str, ...] = ("hook",)
     jianying_draft_dir: str = ""
     doubao_llm_model: str = ""
     doubao_llm_max_rounds: int = 3
@@ -83,6 +85,7 @@ def load_settings() -> Settings:
         ),
         seedance_params_in_text=os.getenv("SEEDANCE_PARAMS_IN_TEXT", "0") in {"1", "true", "True"},
         seedance_max_calls=int(os.getenv("SEEDANCE_MAX_CALLS_PER_RUN", "3")),
+        seedance_roles=tuple(r.strip() for r in os.getenv("SEEDANCE_ROLES", "hook").split(",") if r.strip()),
         jianying_draft_dir=os.getenv("JIANYING_DRAFT_DIR", ""),
         doubao_llm_model=os.getenv("DOUBAO_LLM_MODEL", ""),
         doubao_llm_max_rounds=int(os.getenv("DOUBAO_LLM_MAX_ROUNDS", "3")),

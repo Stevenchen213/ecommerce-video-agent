@@ -73,6 +73,7 @@ def _plan(args: argparse.Namespace) -> Path:
         assets_dir=st.root / "assets",
         max_rounds=st.doubao_llm_max_rounds,
         max_seedance=st.seedance_max_calls,
+        seedance_roles=st.seedance_roles,
         review=not args.no_review,
     )
     out = args.output or (st.root / "scripts" / f"{Path(args.brief).stem}_script.yaml")
